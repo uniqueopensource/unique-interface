@@ -4,13 +4,13 @@ Build a browser interface for a Python function, chat model, or file-review tool
 
 ## Advanced runtime development preview
 
-[![Open in Colab](https://img.shields.io/badge/Colab-open-F9AB00)](https://colab.research.google.com/github/Unique50101/unique-interface/blob/00bad5fa41aeb51828a881c8ece528ededd52b90/examples/Advanced.ipynb) [![Open in Jupyter](https://img.shields.io/badge/Jupyter-open-F37626)](https://mybinder.org/v2/gh/Unique50101/unique-interface/00bad5fa41aeb51828a881c8ece528ededd52b90?urlpath=lab%2Ftree%2Fexamples%2FAdvanced.ipynb) [![Open in VS Code](https://img.shields.io/badge/VS_Code-open-007ACC)](https://vscode.dev/github/Unique50101/unique-interface/blob/00bad5fa41aeb51828a881c8ece528ededd52b90/examples/Advanced.ipynb)
+[![Open in Colab](https://img.shields.io/badge/Colab-open-F9AB00)](https://colab.research.google.com/github/uniqueopensource/unique-interface/blob/00bad5fa41aeb51828a881c8ece528ededd52b90/examples/Advanced.ipynb) [![Open in Jupyter](https://img.shields.io/badge/Jupyter-open-F37626)](https://mybinder.org/v2/gh/uniqueopensource/unique-interface/00bad5fa41aeb51828a881c8ece528ededd52b90?urlpath=lab%2Ftree%2Fexamples%2FAdvanced.ipynb) [![Open in VS Code](https://img.shields.io/badge/VS_Code-open-007ACC)](https://vscode.dev/github/uniqueopensource/unique-interface/blob/00bad5fa41aeb51828a881c8ece528ededd52b90/examples/Advanced.ipynb)
 
-Run the preview notebook to try a stateful counter and a background job. [Preview APIs and installation](https://github.com/Unique50101/unique-interface/blob/feature/advanced-runtime/ADVANCED.md) · [Development pull request](https://github.com/Unique50101/unique-interface/pull/1)
+Run the preview notebook to try a stateful counter and a background job. [Preview APIs and installation](https://github.com/uniqueopensource/unique-interface/blob/feature/advanced-runtime/ADVANCED.md) · [Development pull request](https://github.com/uniqueopensource/unique-interface/pull/1)
 
-[Developer guide](https://uniqueopensources.web.app/docs/unique-interface) · [Python package on PyPI](https://pypi.org/project/unique-interface/) · [Docker image on GitHub Packages](https://github.com/Unique50101/unique-interface/pkgs/container/unique-interface)
+[Developer guide](https://uniqueopensources.web.app/docs/unique-interface) · [Python package on PyPI](https://pypi.org/project/unique-interface/) · [Docker image on GitHub Packages](https://github.com/uniqueopensource/unique-interface/pkgs/container/unique-interface)
 
-[Try the public UniqueChat Space](https://huggingface.co/spaces/unique50101/UniqueChat) · [Open UniqueChat in Colab](https://colab.research.google.com/github/Unique50101/uniquechat/blob/main/UniqueChat.ipynb) · [Open SheetReview in Colab](https://colab.research.google.com/github/Unique50101/unique-sheetreview/blob/main/SheetReview.ipynb)
+[Try the public UniqueChat Space](https://huggingface.co/spaces/unique50101/UniqueChat) · [Open UniqueChat in Colab](https://colab.research.google.com/github/uniqueopensource/uniquechat/blob/main/UniqueChat.ipynb) · [Open SheetReview in Colab](https://colab.research.google.com/github/uniqueopensource/unique-sheetreview/blob/main/SheetReview.ipynb)
 
 ## Install by name
 
@@ -131,7 +131,7 @@ demo.launch()
 
 For a server-side Python callback, use a Docker Space if available on your account. For static browser inference, duplicate the UniqueChat Static Space described above. Hugging Face manages the global SDK picker. Unique Interface is installed or exported inside the chosen SDK.
 
-[Copy the Docker Space starter](https://github.com/Unique50101/unique-interface/tree/main/examples/docker-space). Put its README.md, Dockerfile and app.py in the root of your Docker Space and edit `predict`. The starter calls `launch(space=True)` to serve the permanent Space address on port 7860.
+[Copy the Docker Space starter](https://github.com/uniqueopensource/unique-interface/tree/main/examples/docker-space). Put its README.md, Dockerfile and app.py in the root of your Docker Space and edit `predict`. The starter calls `launch(space=True)` to serve the permanent Space address on port 7860.
 
 ## Function apps in 0.1.6
 

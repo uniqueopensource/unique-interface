@@ -11,7 +11,7 @@ license = "MIT"
 authors = [{name = "Unique50101"}]
 dependencies = ["ipywidgets>=8.1,<9", "ipython>=7.34"]
 [project.urls]
-Repository = "https://github.com/Unique50101/unique-interface"
+Repository = "https://github.com/uniqueopensource/unique-interface"
 [tool.setuptools]
 packages = ["unique_interface"]
 [tool.setuptools.package-data]
