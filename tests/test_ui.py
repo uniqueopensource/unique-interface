@@ -1,8 +1,45 @@
 import unittest
+from unittest.mock import patch
 from unique_interface import ChatInterface, FileInterface
 
 
 class Interfaces(unittest.TestCase):
+    def test_chat_clears_prompt_before_callback_and_formats_time(self):
+        observed = []
+
+        def answer(message, history):
+            observed.append((message, app.prompt.value, app.log.value))
+            return "Done"
+
+        app = ChatInterface(answer)
+        for trigger, elapsed, expected in (
+            (lambda: app.prompt._submission_callbacks(app.prompt), 0.024, "24 ms"),
+            (app.send.click, 1.25, "1.25 s"),
+        ):
+            app.prompt.value = "  question  "
+            with patch("unique_interface.perf_counter", side_effect=[0, elapsed]):
+                trigger()
+            self.assertEqual(observed[-1][:2], ("question", ""))
+            self.assertIn("question", observed[-1][2])
+            self.assertEqual(app.prompt.value, "")
+            self.assertEqual(app.status.value, f"Response time: {expected}")
+
+    def test_chat_failed_send_restores_draft_and_retry_keeps_new_draft(self):
+        def fail(*_):
+            raise ValueError("Try again")
+
+        app = ChatInterface(fail)
+        app.prompt.value = "  keep this draft  "
+        app.send.click()
+        self.assertEqual(app.prompt.value, "  keep this draft  ")
+        self.assertFalse(app.history)
+        self.assertEqual(app.status.value, "Try again")
+        app.fn = lambda *_: "Done"
+        app.send.click()
+        app.prompt.value = "next question"
+        app.retry.click()
+        self.assertEqual(app.prompt.value, "next question")
+
     def test_chat(self):
         calls = []
         def answer(message, history):
