@@ -2,6 +2,8 @@
 
 Build a browser interface for a Python function, chat model, or file-review tool. Run it locally, share a temporary URL, or deploy the app in a Docker Space. The notebook chat is centered and capped at 800 px, with a 144 px conversation sidebar on larger screens. User prompts appear on the right, answers on the left. Press **Enter** to send. Retry replaces the last answer, and New chat starts a separate conversation in the current session.
 
+The message box clears as soon as you send. If the reply fails, the draft returns unless you've started a new one in the box. After a reply finishes, the status line shows its elapsed time in milliseconds for short replies or seconds for longer ones.
+
 ## Advanced runtime development preview
 
 [![Open in Colab](https://img.shields.io/badge/Colab-open-F9AB00)](https://colab.research.google.com/github/uniqueopensource/unique-interface/blob/00bad5fa41aeb51828a881c8ece528ededd52b90/examples/Advanced.ipynb) [![Open in Jupyter](https://img.shields.io/badge/Jupyter-open-F37626)](https://mybinder.org/v2/gh/uniqueopensource/unique-interface/00bad5fa41aeb51828a881c8ece528ededd52b90?urlpath=lab%2Ftree%2Fexamples%2FAdvanced.ipynb) [![Open in VS Code](https://img.shields.io/badge/VS_Code-open-007ACC)](https://vscode.dev/github/uniqueopensource/unique-interface/blob/00bad5fa41aeb51828a881c8ece528ededd52b90/examples/Advanced.ipynb)

@@ -70,7 +70,7 @@ _CHAT_STYLE = """
 .unique-chat .uc-compose input {width:100%;height:45px;resize:none;background:#212121;color:white;border:0;padding:7px;font:inherit}
 .unique-chat .uc-compose button {color:#111;background:white;border-radius:20px}
 .unique-chat .uc-tools {gap:6px;align-items:center;flex-wrap:wrap}
-.unique-chat .uc-status {white-space:normal;height:auto}
+.unique-chat .uc-status {white-space:normal;height:auto;color:#bbb;font-size:13px;font-variant-numeric:tabular-nums}
 .unique-chat .uc-word {animation:uc-reveal 1ms step-end both;animation-delay:var(--uc-delay)}
 @keyframes uc-reveal {from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.unique-chat .uc-word{animation:none}}
@@ -180,7 +180,8 @@ class ChatInterface:
     def _respond(self, retry):
         if self._busy or (retry and not self.history):
             return
-        message = self.history[-2]["content"] if retry else self.prompt.value.strip()
+        draft = self.prompt.value
+        message = self.history[-2]["content"] if retry else draft.strip()
         if not message:
             self.status.value = "Enter a message first."
             return
@@ -188,6 +189,8 @@ class ChatInterface:
         pending = prior + [dict(role="user", content=message)]
         self._busy = self.new.disabled = self.send.disabled = self.retry.disabled = self.clear.disabled = True
         started = perf_counter()
+        if not retry:
+            self.prompt.value = ""
         self.status.value = "Generating reply…"
         self._render(pending)
         animate = False
@@ -209,10 +212,12 @@ class ChatInterface:
             if not reply.strip():
                 raise ValueError("The callback returned an empty reply.")
             self.history[:] = pending + [dict(role="assistant", content=reply)]
-            if not retry:
-                self.prompt.value = ""
-            self.status.value = f"Response time: {perf_counter()-started:.2f} s"
+            elapsed = perf_counter() - started
+            duration = f"{elapsed * 1000:.0f} ms" if elapsed < 1 else f"{elapsed:.2f} s"
+            self.status.value = f"Response time: {duration}"
         except Exception as exc:
+            if not retry and not self.prompt.value:
+                self.prompt.value = draft
             self.status.value = str(exc)
         finally:
             self._busy = self.new.disabled = self.send.disabled = False
