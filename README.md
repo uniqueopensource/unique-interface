@@ -158,4 +158,10 @@ Use **Add row** or load the example, edit the cells, then click **Run**. With `c
 - Same-origin JavaScript can use `import {Client} from "/client.mjs"` and `await new Client(location.origin).predict([value])`. This module is served by the running app.
 - Control concurrent callbacks with `launch(concurrency_limit=2, max_pending=4)`. When the running and waiting slots are full, another request receives HTTP 429. The default runs one callback at a time. Increase concurrency only for callbacks that support concurrent use.
 
-
+<!-- CONTRIBUTORS:START -->
+<h2>Contributors <a href="https://github.com/uniqueopensource/unique-interface/graphs/contributors"><img src="https://raw.githubusercontent.com/uniqueopensource/unique-interface/main/.github/contributors/count.svg" alt="2" height="20" align="top"/></a></h2>
+<p>
+  <a href="https://github.com/KPhanindraReddy" title="KPhanindraReddy"><img src="https://raw.githubusercontent.com/uniqueopensource/unique-interface/main/.github/contributors/kphanindrareddy.svg" width="40" height="40" alt="KPhanindraReddy"/></a>
+  <a href="https://github.com/basanth741" title="basanth741"><img src="https://raw.githubusercontent.com/uniqueopensource/unique-interface/main/.github/contributors/basanth741.svg" width="40" height="40" alt="basanth741"/></a>
+</p>
+<!-- CONTRIBUTORS:END -->
