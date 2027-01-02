@@ -9,7 +9,6 @@ Run it locally, share a temporary link, or deploy it.
 [Website](https://uniqueoss.com) · [Releases](https://github.com/uniqueopensource/unique-interface/releases) · [Issues](https://github.com/uniqueopensource/unique-interface/issues)
 
 [![PyPI version](https://img.shields.io/pypi/v/unique-interface?logo=pypi&logoColor=white&label=PyPI&color=3775A9)](https://pypi.org/project/unique-interface/)
-[![GitHub stars](https://img.shields.io/github/stars/uniqueopensource/unique-interface?logo=github&label=stars&color=F5B301)](https://github.com/uniqueopensource/unique-interface/stargazers)
 [![License](https://img.shields.io/badge/license-MIT-2EA44F)](LICENSE)
 
 </div>
