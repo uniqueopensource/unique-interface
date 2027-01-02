@@ -1,6 +1,32 @@
-# Unique Interface
+<div align="center">
 
-Build a browser interface for a Python function, chat model, or file-review tool. Run it locally, share a temporary URL, or deploy the app in a Docker Space. The notebook chat is centered and capped at 800 px, with a 144 px conversation sidebar on larger screens. User prompts appear on the right, answers on the left. Press **Enter** to send. Retry replaces the last answer, and New chat starts a separate conversation in the current session.
+<h1>Unique Interface</h1>
+
+**Build a browser interface for a Python function, chat model, or file-review tool.**
+
+Run it locally, share a temporary link, or deploy it.
+
+[Website](https://uniqueoss.com) · [Releases](https://github.com/uniqueopensource/unique-interface/releases) · [Issues](https://github.com/uniqueopensource/unique-interface/issues)
+
+[![PyPI version](https://img.shields.io/pypi/v/unique-interface?logo=pypi&logoColor=white&label=PyPI&color=3775A9)](https://pypi.org/project/unique-interface/)
+[![GitHub stars](https://img.shields.io/github/stars/uniqueopensource/unique-interface?logo=github&label=stars&color=F5B301)](https://github.com/uniqueopensource/unique-interface/stargazers)
+[![License](https://img.shields.io/badge/license-MIT-2EA44F)](LICENSE)
+
+</div>
+
+**Windows**
+
+```powershell
+py -m pip install unique-interface
+```
+
+**macOS and Linux (Terminal)**
+
+```sh
+python3 -m pip install unique-interface
+```
+
+Run it locally, share a temporary URL, or deploy the app in a Docker Space. The notebook chat is centered and capped at 800 px, with a 144 px conversation sidebar on larger screens. User prompts appear on the right, answers on the left. Press **Enter** to send. Retry replaces the last answer, and New chat starts a separate conversation in the current session.
 
 The message box clears as soon as you send. If the reply fails, the draft returns unless you've started a new one in the box. After a reply finishes, the status line shows its elapsed time in milliseconds for short replies or seconds for longer ones.
 
